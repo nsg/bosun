@@ -84,28 +84,31 @@ Logging verbosity is controlled with `RUST_LOG`, e.g.
 
 ## Home Assistant add-on
 
-This repository is also a Home Assistant **custom add-on repository**. To install
-Bosun on Home Assistant:
+Bosun is available through the
+[NSG Home Assistant add-on repository](https://github.com/nsg/ha-repo). To
+install it on Home Assistant:
 
 1. **Settings → Add-ons → Add-on Store → ⋮ → Repositories**, add
-   `https://github.com/nsg/bosun`.
+   `https://github.com/nsg/ha-repo`.
 2. Install **Bosun**, configure `frigate_url` and `api_keys` in the add-on's
    **Configuration** tab, then start it.
 
-The add-on ([`bosun/config.yaml`](bosun/config.yaml)) runs a prebuilt image and
-exposes the same allowlist as native Home Assistant options; the entrypoint
-([`docker/run.sh`](docker/run.sh)) translates those options into Bosun's config.
+The [add-on catalog entry](https://github.com/nsg/ha-repo/tree/main/bosun) runs a
+prebuilt image from this repository and exposes the same allowlist as native
+Home Assistant options. The entrypoint ([`docker/run.sh`](docker/run.sh))
+translates those options into Bosun's config.
 
 ### Releasing
 
 There are no git tags. A release is whatever is on `master`:
 
 - On every push to `master`, [`.github/workflows/build.yml`](.github/workflows/build.yml)
-  builds the `amd64` image and publishes it to `ghcr.io/nsg/bosun-amd64`.
-- Home Assistant pulls the image matching the `version` in
-  [`bosun/config.yaml`](bosun/config.yaml). To ship an update, bump that
-  `version` (and `Cargo.toml`), and push — Home Assistant then offers an
-  **Update**.
+  builds the `amd64` image and publishes it to `ghcr.io/nsg/bosun-amd64`, tagged
+  with the version from `Cargo.toml` and with `latest`.
+- To ship an update, bump the version in `Cargo.toml` and push this repository.
+  After the image is published, update the matching `version` in the
+  [Home Assistant catalog entry](https://github.com/nsg/ha-repo/blob/main/bosun/config.yaml).
+  Home Assistant then offers an **Update**.
 
 > One-time setup: after the first successful build, mark the GHCR package
 > `bosun-amd64` **public** so Home Assistant can pull it without credentials.

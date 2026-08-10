@@ -1,6 +1,5 @@
 target
 .git
 .github
-bosun
 *.md
 bosun.json
